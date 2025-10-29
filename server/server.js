@@ -10,6 +10,7 @@ import companyRoutes from './routes/companyRoutes.js';      // Company-related A
 import connectCloudinary from './config/cloudinary.js';
 import jobRoutes from './routes/jobRoutes.js';
 import userRoutes from './routes/userRoutes.js';
+import recruiterRoutes from './routes/recruiterRoutes.js';
 import {clerkMiddleware} from '@clerk/express'
 
 // Load environment variables
@@ -46,6 +47,8 @@ app.use('/api/company', companyRoutes);
 app.use('/api/jobs', jobRoutes);
 //User-related routes
 app.use('/api/users',userRoutes);
+// Recruiter-related routes (ranking)
+app.use('/api/recruiter', recruiterRoutes);
 
 // ---------------- Sentry Error Handler ----------------
 Sentry.setupExpressErrorHandler(app); // Capture and report unhandled exceptions to Sentry

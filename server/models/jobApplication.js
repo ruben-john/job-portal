@@ -24,6 +24,23 @@ const JobApplicationSchema = new mongoose.Schema({
     date: {
         type: Number,
         required:true         // Company/admin notes about the application
+    },
+    // Cached extracted resume text to avoid repeated parsing
+    resumeText: {
+        type: String,
+        default: ""
+    },
+    // Cached AI ranking results for this application against its job
+    rankingCache: {
+        jdHash: { type: String, default: "" },
+        resumeHash: { type: String, default: "" },
+        provider: { type: String, default: "" },
+        jdMatchScore: { type: Number, default: 0 },
+        resumeQualityScore: { type: Number, default: 0 },
+        finalScore: { type: Number, default: 0 },
+        matchedKeywords: { type: [String], default: [] },
+        missingSkills: { type: [String], default: [] },
+        computedAt: { type: Date }
     }
 }, {
     timestamps: true         // Adds createdAt and updatedAt automatically

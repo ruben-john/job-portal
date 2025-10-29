@@ -87,6 +87,7 @@ const ManageJobs = () => {
                   <th className="px-4 py-3 text-sm font-semibold">Date</th>
                   <th className="px-4 py-3 text-sm font-semibold">Location</th>
                   <th className="px-4 py-3 text-sm font-semibold">Applicants</th>
+                  <th className="px-4 py-3 text-sm font-semibold">Actions</th>
                   <th className="px-4 py-3 text-sm font-semibold">Visible</th>
                 </tr>
               </thead>
@@ -102,6 +103,14 @@ const ManageJobs = () => {
                     <td className="px-4 py-3 text-gray-600">{moment(job.date).format('ll')}</td>
                     <td className="px-4 py-3 text-gray-600">{job.location}</td>
                     <td className="px-4 py-3 text-gray-600">{job.applicants}</td>
+                    <td className="px-4 py-3">
+                      <button
+                        onClick={() => navigate(`/dashboard/ranked-applicants/${job._id}`)}
+                        className="px-3 py-1.5 text-sm rounded-lg bg-gray-800 text-white hover:bg-black transition shadow-sm"
+                      >
+                        View Ranked Applicants
+                      </button>
+                    </td>
                     <td className="px-4 py-3 flex items-center gap-2">
                       <input
                         type="checkbox"

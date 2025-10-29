@@ -10,6 +10,7 @@ import Dashboard from './pages/Dashboard.jsx'
 import ManageJobs from './pages/ManageJobs.jsx'
 import AddJob from './pages/AddJob.jsx'
 import ViewApplications from './pages/ViewApplications.jsx'
+import RankedApplicantsPage from './pages/RankedApplicants.jsx'
 import 'quill/dist/quill.snow.css'
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
@@ -32,6 +33,7 @@ function App() {
             <Route path="add-job" element={<AddJob />} />
             <Route path="manage-jobs" element={<ManageJobs />} />
             <Route path="view-applications" element={<ViewApplications />} />
+            <Route path="ranked-applicants/:jobId" element={<RankedApplicantsPage />} />
           </>:null
           }
           </Route>
